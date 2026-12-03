@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAUT — Tourism Collaborative Group Assignment</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f6fa; margin: 0; padding: 18px; color: #222; }
+    .container { max-width: 820px; margin: auto; background: #fff; padding: 24px 28px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .saut-header { text-align: center; border-bottom: 2px solid #1a3c6e; padding-bottom: 14px; margin-bottom: 18px; }
+    .saut-header img { width: 80px; height: auto; margin-bottom: 6px; }
+    .saut-name { font-size: 18px; font-weight: bold; color: #1a3c6e; }
+    .saut-motto { font-size: 13px; color: #555; font-style: italic; margin-top: 2px; }
+    h2 { color: #1a3c6e; text-align: center; margin-top: 0; font-size: 20px; }
+    .stage-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .stage-btn { flex: 1; padding: 12px; border: 2px solid #1a3c6e; background: #fff; color: #1a3c6e; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .stage-btn.active { background: #1a3c6e; color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .scenario-box { background: #eef4fc; border-left: 4px solid #1a3c6e; padding: 14px 16px; border-radius: 6px; margin: 14px 0; line-height: 1.5; font-size: 14px; }
+    .count-badge { display: inline-block; background: #1a3c6e; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
+    label { font-weight: bold; display: block; margin-top: 14px; font-size: 14px; }
+    input[type="text"], select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
+    canvas.sig-pad { border: 2px dashed #888; border-radius: 6px; background: #fafafa; width: 100%; height: 140px; touch-action: none; cursor: crosshair; display: block; margin-top: 6px; }
+    .btn { background: #1a3c6e; color: #fff; border: none; padding: 12px 20px; font-size: 15px; border-radius: 6px; cursor: pointer; margin-top: 16px; font-weight: bold; }
+    .btn:hover { background: #132c52; }
+    .btn:disabled { background: #999; cursor: not-allowed; }
+    .btn-sm { background: #666; padding: 6px 12px; font-size: 12px; margin-top: 6px; }
+    .btn-green { background: #2e7d32; }
+    .alert { padding: 13px; border-radius: 6px; margin-top: 14px; font-weight: bold; font-size: 14px; }
+    .alert-err { background: #fdecea; color: #b71c1c; }
+    .alert-ok { background: #e8f5e9; color: #1b5e20; }
+    .member-card { border: 1px solid #dce2ec; background: #fafbfd; border-radius: 8px; padding: 14px; margin-top: 12px; }
+    .member-card img { max-height: 55px; border: 1px solid #ccc; background: #fff; border-radius: 4px; margin-top: 6px; }
+    video#groupVideo, img#groupPhotoPreview { width: 100%; max-width: 340px; border-radius: 8px; border: 2px solid #1a3c6e; margin-top: 8px; display: block; background: #000; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="saut-header">
+    <img src="saut_logo.png" alt="SAUT Logo" onerror="this.style.display='none'">
+    <div class="saut-name">ST. AUGUSTINE UNIVERSITY OF TANZANIA (SAUT)</div>
+    <div class="saut-motto">"Building the City of God" — Department of Tourism &amp; Hospitality</div>
+  </div>
+
+  <h2>ICT in Tourism — Collaborative Group Assignment</h2>
+
+  <div class="stage-tabs">
+    <button class="stage-btn active" onclick="switchStage('stage1', this)">Stage 1: Individual Contribution &amp; Sign</button>
+    <button class="stage-btn" onclick="switchStage('stage2', this)">Stage 2: Team Review &amp; Final Approval</button>
+  </div>
+
+  <!-- STAGE 1: INDIVIDUAL CONTRIBUTION -->
+  <div id="stage1" class="panel active">
+    <label>Select Your Tourism Program (Max 11 Students per Group)</label>
+    <select id="s1Program" onchange="loadProgramScenario()">
+      <option value="BTHM">BSc in Tourism and Hospitality Management (BTHM)</option>
+      <option value="BTDMM">Bachelor of Tourism in Destination Management and Marketing (BTDMM)</option>
+      <option value="BHMO">Bachelor of Hotel Management and Operations (BHMO)</option>
+    </select>
+
+    <div class="scenario-box">
+      <span class="count-badge" id="s1CountBadge">Loading group status...</span>
+      <div><strong>Your Program Scenario Question:</strong></div>
+      <p id="s1ScenarioText" style="margin: 6px 0 0;">Loading scenario...</p>
+    </div>
+
+    <label>Your Full Name</label>
+    <input type="text" id="s1Name" placeholder="e.g., Asha Juma Mwakyusa">
+
+    <label>University Registration Number</label>
+    <input type="text" id="s1Reg" placeholder="e.g., SAUT/BTHM/2025/014">
+
+    <label>Your Individual Contribution to Solving the Scenario</label>
+    <textarea id="s1Contribution" rows="5" placeholder="Write your specific ICT analysis, proposed technology solution, and implementation steps..."></textarea>
+
+    <label>Draw Your Digital Signature (Use finger or mouse)</label>
+    <canvas id="indSigCanvas" class="sig-pad"></canvas>
+    <button type="button" class="btn btn-sm" onclick="clearPad('indSigCanvas')">Clear Signature</button>
+
+    <br>
+    <button id="s1SubmitBtn" class="btn" onclick="submitStage1()">Sign &amp; Submit Individual Contribution</button>
+    <div id="s1Msg" class="alert hidden"></div>
+  </div>
+
+  <!-- STAGE 2: TEAM REVIEW & FINAL APPROVAL -->
+  <div id="stage2" class="panel">
+    <label>Select Your Program Team to Review All Contributions</label>
+    <select id="s2Program" onchange="loadTeamForReview()">
+      <option value="BTHM">BSc in Tourism and Hospitality Management (BTHM)</option>
+      <option value="BTDMM">Bachelor of Tourism in Destination Management and Marketing (BTDMM)</option>
+      <option value="BHMO">Bachelor of Hotel Management and Operations (BHMO)</option>
+    </select>
+
+    <div id="s2MembersList" style="margin-top: 14px;">Loading team contributions...</div>
+
+    <div id="s2ApprovalForm" class="hidden" style="margin-top: 20px; border-top: 2px solid #1a3c6e; padding-top: 16px;">
+      <label>Final Compiled Group Executive Summary (Edit &amp; Harmonize All Members' Work)</label>
+      <textarea id="s2CompiledSummary" rows="6" placeholder="Combine and refine all members' approved points into your final group submission..."></textarea>
+
+      <label>Step A: Take Live Group Photo of Participating Members</label>
+      <button type="button" class="btn btn-sm" style="background:#1a3c6e;" onclick="openGroupCamera()">📷 Open Camera</button>
+      <button type="button" id="snapGroupBtn" class="btn btn-sm btn-green hidden" onclick="takeGroupPhoto()">📸 Capture Group Photo</button>
+      <video id="groupVideo" class="hidden" autoplay playsinline muted></video>
+      <canvas id="groupCanvas" width="480" height="360" class="hidden"></canvas>
+      <img id="groupPhotoPreview" class="hidden" alt="Captured Group Photo">
+
+      <label>Step B: Final Group Approval Signature (Signed on behalf of all reviewing members)</label>
+      <canvas id="finalSigCanvas" class="sig-pad"></canvas>
+      <button type="button" class="btn btn-sm" onclick="clearPad('finalSigCanvas')">Clear Final Signature</button>
+
+      <br>
+      <button id="s2SubmitBtn" class="btn btn-green" onclick="submitStage2()">Approve &amp; Lock Final Group Submission</button>
+    </div>
+    <div id="s2Msg" class="alert hidden"></div>
+  </div>
+</div>
+<script>
+  const SCRIPT_URL = "YOUR_GROUP_APPS_SCRIPT_URL_HERE";
+
+  const padState = {
+    indSigCanvas: { drawing: false, hasInk: false },
+    finalSigCanvas: { drawing: false, hasInk: false }
+  };
+
+  let groupStream = null;
+  let capturedGroupPhoto = null;
+
+  function initSignaturePad(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#1a3c6e";
+      }
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function start(e) {
+      e.preventDefault();
+      padState[canvasId].drawing = true;
+      padState[canvasId].hasInk = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function move(e) {
+      if (!padState[canvasId].drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function end() {
+      padState[canvasId].drawing = false;
+    }
+
+    canvas.addEventListener("mousedown", start);
+    canvas.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
+    canvas.addEventListener("touchstart", start, { passive: false });
+    canvas.addEventListener("touchmove", move, { passive: false });
+    canvas.addEventListener("touchend", end);
+  }
+
+  function clearPad(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    padState[canvasId].hasInk = false;
+  }
+
+  async function callApi(bodyObj) {
+    const resp = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(bodyObj)
+    });
+    return await resp.json();
+  }
+
+  function switchStage(stageId, btn) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".stage-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(stageId).classList.add("active");
+    btn.classList.add("active");
+
+    if (stageId === "stage1") {
+      initSignaturePad("indSigCanvas");
+      loadProgramScenario();
+    } else {
+      initSignaturePad("finalSigCanvas");
+      loadTeamForReview();
+    }
+  }
+
+  async function loadProgramScenario() {
+    const code = document.getElementById("s1Program").value;
+    document.getElementById("s1ScenarioText").innerText = "Loading scenario...";
+    try {
+      const res = await callApi({ action: "getProgramInfo", programCode: code });
+      if (res.status === "OK") {
+        document.getElementById("s1ScenarioText").innerText = res.scenario;
+        const lockText = res.isFinalized ? " — LOCKED (Final Submitted)" : "";
+        document.getElementById("s1CountBadge").innerText = `Members Joined: ${res.currentCount} / ${res.maxCount}${lockText}`;
+      }
+    } catch (e) {
+      document.getElementById("s1ScenarioText").innerText = "Error loading scenario: " + e.message;
+    }
+  }
+
+  async function submitStage1() {
+    const msg = document.getElementById("s1Msg");
+    const btn = document.getElementById("s1SubmitBtn");
+    msg.classList.add("hidden");
+
+    const programCode = document.getElementById("s1Program").value;
+    const fullName = document.getElementById("s1Name").value;
+    const regNumber = document.getElementById("s1Reg").value;
+    const contribution = document.getElementById("s1Contribution").value;
+
+    if (!fullName.trim() || !regNumber.trim() || contribution.trim().length < 30) {
+      msg.className = "alert alert-err";
+      msg.innerText = "Please fill in your name, registration number, and a detailed contribution (at least 30 characters).";
+      msg.classList.remove("hidden");
+      return;
+    }
+    if (!padState.indSigCanvas.hasInk) {
+      msg.className = "alert alert-err";
+      msg.innerText = "Please draw your digital signature on the signature pad.";
+      msg.classList.remove("hidden");
+      return;
+    }
+
+    const signatureData = document.getElementById("indSigCanvas").toDataURL("image/png");
+    btn.disabled = true;
+    btn.innerText = "Submitting contribution...";
+
+    try {
+      const res = await callApi({
+        action: "submitIndividual",
+        payload: { programCode, fullName, regNumber, contribution, signatureData }
+      });
+      btn.disabled = false;
+      btn.innerText = "Sign & Submit Individual Contribution";
+
+      msg.className = res.status === "SUCCESS" ? "alert alert-ok" : "alert alert-err";
+      msg.innerText = res.message;
+      msg.classList.remove("hidden");
+
+      if (res.status === "SUCCESS") {
+        document.getElementById("s1Name").value = "";
+        document.getElementById("s1Reg").value = "";
+        document.getElementById("s1Contribution").value = "";
+        clearPad("indSigCanvas");
+        loadProgramScenario();
+      }
+    } catch (e) {
+      btn.disabled = false;
+      btn.innerText = "Sign & Submit Individual Contribution";
+      msg.className = "alert alert-err";
+      msg.innerText = "Network error: " + e.message;
+      msg.classList.remove("hidden");
+    }
+  }
+  async function loadTeamForReview() {
+    const code = document.getElementById("s2Program").value;
+    const listDiv = document.getElementById("s2MembersList");
+    const formDiv = document.getElementById("s2ApprovalForm");
+    listDiv.innerHTML = "Loading team members' contributions...";
+    formDiv.classList.add("hidden");
+
+    try {
+      const res = await callApi({ action: "getTeamReview", programCode: code });
+      if (res.status !== "OK") {
+        listDiv.innerHTML = `<div class="alert alert-err">${res.message}</div>`;
+        return;
+      }
+
+      if (res.members.length === 0) {
+        listDiv.innerHTML = `<div class="alert alert-err">No individual members have submitted contributions for ${res.programName} yet.</div>`;
+        return;
+      }
+
+      let html = `<h3>Participating Members (${res.members.length} / 11)</h3>`;
+      let combinedDraft = [];
+
+      res.members.forEach((m, idx) => {
+        combinedDraft.push(`[${m.fullName} - ${m.regNumber}]: ${m.contribution}`);
+        html += `<div class="member-card">
+          <strong>${idx + 1}. ${m.fullName} (${m.regNumber})</strong>
+          <p style="margin:6px 0; line-height:1.45;">${m.contribution}</p>
+          ${m.signatureUrl && m.signatureUrl.startsWith("http") ? `<img src="${m.signatureUrl}" alt="Member Signature">` : ""}
+        </div>`;
+      });
+
+      listDiv.innerHTML = html;
+
+      if (res.isFinalized) {
+        listDiv.innerHTML += `<div class="alert alert-ok">✅ This team's final assignment has already been approved and locked.</div>`;
+      } else {
+        document.getElementById("s2CompiledSummary").value = combinedDraft.join("\n\n");
+        formDiv.classList.remove("hidden");
+        setTimeout(() => initSignaturePad("finalSigCanvas"), 100);
+      }
+    } catch (e) {
+      listDiv.innerHTML = `<div class="alert alert-err">Error loading team: ${e.message}</div>`;
+    }
+  }
+
+  async function openGroupCamera() {
+    try {
+      groupStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+      const video = document.getElementById("groupVideo");
+      video.srcObject = groupStream;
+      video.classList.remove("hidden");
+      document.getElementById("snapGroupBtn").classList.remove("hidden");
+      await video.play();
+    } catch (e) {
+      alert("Unable to access camera: " + e.message);
+    }
+  }
+
+  function takeGroupPhoto() {
+    const video = document.getElementById("groupVideo");
+    const canvas = document.getElementById("groupCanvas");
+    const preview = document.getElementById("groupPhotoPreview");
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    capturedGroupPhoto = canvas.toDataURL("image/jpeg", 0.75);
+    preview.src = capturedGroupPhoto;
+    preview.classList.remove("hidden");
+
+    if (groupStream) groupStream.getTracks().forEach(t => t.stop());
+    video.classList.add("hidden");
+    document.getElementById("snapGroupBtn").classList.add("hidden");
+  }
+
+  async function submitStage2() {
+    const msg = document.getElementById("s2Msg");
+    const btn = document.getElementById("s2SubmitBtn");
+    msg.classList.add("hidden");
+
+    const programCode = document.getElementById("s2Program").value;
+    const compiledSummary = document.getElementById("s2CompiledSummary").value;
+
+    if (compiledSummary.trim().length < 50) {
+      msg.className = "alert alert-err";
+      msg.innerText = "Please compile and review the final group executive summary (at least 50 characters).";
+      msg.classList.remove("hidden");
+      return;
+    }
+    if (!capturedGroupPhoto) {
+      msg.className = "alert alert-err";
+      msg.innerText = "Please open the camera and capture a live Group Photo of the reviewing members.";
+      msg.classList.remove("hidden");
+      return;
+    }
+    if (!padState.finalSigCanvas.hasInk) {
+      msg.className = "alert alert-err";
+      msg.innerText = "Please draw the Final Group Approval Signature before submitting.";
+      msg.classList.remove("hidden");
+      return;
+    }
+
+    const finalSignature = document.getElementById("finalSigCanvas").toDataURL("image/png");
+    btn.disabled = true;
+    btn.innerText = "Locking final group submission...";
+
+    try {
+      const res = await callApi({
+        action: "submitFinalGroup",
+        payload: { programCode, compiledSummary, groupPhoto: capturedGroupPhoto, finalSignature }
+      });
+      btn.disabled = false;
+      btn.innerText = "Approve & Lock Final Group Submission";
+
+      msg.className = res.status === "SUCCESS" ? "alert alert-ok" : "alert alert-err";
+      msg.innerText = res.message;
+      msg.classList.remove("hidden");
+
+      if (res.status === "SUCCESS") {
+        loadTeamForReview();
+      }
+    } catch (e) {
+      btn.disabled = false;
+      btn.innerText = "Approve & Lock Final Group Submission";
+      msg.className = "alert alert-err";
+      msg.innerText = "Network error: " + e.message;
+      msg.classList.remove("hidden");
+    }
+  }
+
+  window.onload = function() {
+    initSignaturePad("indSigCanvas");
+    loadProgramScenario();
+  };
+</script>
+</body>
+</html>
