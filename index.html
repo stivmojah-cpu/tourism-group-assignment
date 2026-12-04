@@ -11,28 +11,30 @@
     .saut-header img { width: 80px; height: auto; margin-bottom: 6px; }
     .saut-name { font-size: 18px; font-weight: bold; color: #1a3c6e; }
     .saut-motto { font-size: 13px; color: #555; font-style: italic; margin-top: 2px; }
-    h2 { color: #1a3c6e; text-align: center; margin-top: 0; font-size: 20px; }
+    h2 { color: #1a3c6e; text-align: center; margin-top: 0; margin-bottom: 6px; font-size: 20px; }
+    .window-note { text-align: center; font-size: 13px; color: #b71c1c; font-weight: bold; margin-bottom: 16px; }
     .stage-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
     .stage-btn { flex: 1; padding: 12px; border: 2px solid #1a3c6e; background: #fff; color: #1a3c6e; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 14px; }
     .stage-btn.active { background: #1a3c6e; color: #fff; }
     .panel { display: none; }
     .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .scenario-box { background: #eef4fc; border-left: 4px solid #1a3c6e; padding: 14px 16px; border-radius: 6px; margin: 14px 0; line-height: 1.5; font-size: 14px; }
     .count-badge { display: inline-block; background: #1a3c6e; color: #fff; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
     label { font-weight: bold; display: block; margin-top: 14px; font-size: 14px; }
-    input[type="text"], select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
+    input[type="text"], input[type="password"], select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
     canvas.sig-pad { border: 2px dashed #888; border-radius: 6px; background: #fafafa; width: 100%; height: 140px; touch-action: none; cursor: crosshair; display: block; margin-top: 6px; }
     .btn { background: #1a3c6e; color: #fff; border: none; padding: 12px 20px; font-size: 15px; border-radius: 6px; cursor: pointer; margin-top: 16px; font-weight: bold; }
     .btn:hover { background: #132c52; }
     .btn:disabled { background: #999; cursor: not-allowed; }
-    .btn-sm { background: #666; padding: 6px 12px; font-size: 12px; margin-top: 6px; }
+    .btn-sm { background: #666; padding: 7px 14px; font-size: 13px; margin-top: 8px; }
     .btn-green { background: #2e7d32; }
     .alert { padding: 13px; border-radius: 6px; margin-top: 14px; font-weight: bold; font-size: 14px; }
     .alert-err { background: #fdecea; color: #b71c1c; }
     .alert-ok { background: #e8f5e9; color: #1b5e20; }
     .member-card { border: 1px solid #dce2ec; background: #fafbfd; border-radius: 8px; padding: 14px; margin-top: 12px; }
     .member-card img { max-height: 55px; border: 1px solid #ccc; background: #fff; border-radius: 4px; margin-top: 6px; }
-    video#groupVideo, img#groupPhotoPreview { width: 100%; max-width: 340px; border-radius: 8px; border: 2px solid #1a3c6e; margin-top: 8px; display: block; background: #000; }
+    video#groupVideo, img#groupPhotoPreview { width: 100%; max-width: 360px; border-radius: 8px; border: 2px solid #1a3c6e; margin-top: 8px; display: block; background: #000; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -44,7 +46,8 @@
     <div class="saut-motto">"Building the City of God" — Department of Tourism &amp; Hospitality</div>
   </div>
 
-  <h2>Collaborative Group Assignment</h2>
+  <h2>Group Assignment</h2>
+  <div class="window-note">Open: Saturday, Dec 5, 2026 (8:00 AM) — Deadline: Tuesday, Dec 22, 2026 (11:59 PM)</div>
 
   <div class="stage-tabs">
     <button class="stage-btn active" onclick="switchStage('stage1', this)">Stage 1: Individual Contribution &amp; Sign</button>
@@ -53,12 +56,31 @@
 
   <!-- STAGE 1: INDIVIDUAL CONTRIBUTION -->
   <div id="stage1" class="panel active">
-    <label>Select Your Tourism Program (Max 11 Students per Group)</label>
-    <select id="s1Program" onchange="loadProgramScenario()">
-      <option value="BTHM">BSc in Tourism and Hospitality Management</option>
-      <option value="BTDMM">Bachelor of Tourism in Destination Management and Marketing</option>
-      <option value="BHMO">Bachelor of Hotel Management and Operations</option>
-    </select>
+    <div class="grid-2">
+      <div>
+        <label>Select Your Tourism Program</label>
+        <select id="s1Program" onchange="loadGroupStatus()">
+          <option value="BTHM">BSc Tourism &amp; Hospitality Mgmt</option>
+          <option value="BTDMM">Bachelor of Tourism Destination Mgmt &amp; Mktg </option>
+          <option value="BHMO">Bachelor of Hotel Mgmt &amp; Operations </option>
+        </select>
+      </div>
+      <div>
+        <label>Select Your Group Number (Max 11/Group)</label>
+        <select id="s1GroupNo" onchange="loadGroupStatus()">
+          <option value="1">Group 1</option>
+          <option value="2">Group 2</option>
+          <option value="3">Group 3</option>
+          <option value="4">Group 4</option>
+          <option value="5">Group 5</option>
+          <option value="6">Group 6</option>
+          <option value="7">Group 7</option>
+          <option value="8">Group 8</option>
+          <option value="9">Group 9</option>
+          <option value="10">Group 10</option>
+        </select>
+      </div>
+    </div>
 
     <div class="scenario-box">
       <span class="count-badge" id="s1CountBadge">Loading group status...</span>
@@ -66,14 +88,22 @@
       <p id="s1ScenarioText" style="margin: 6px 0 0;">Loading scenario...</p>
     </div>
 
-    <label>Your Full Name</label>
-    <input type="text" id="s1Name" placeholder="e.g., Denis Chale">
+    <div class="grid-2">
+      <div>
+        <label>Your Full Name</label>
+        <input type="text" id="s1Name" placeholder="e.g., Asha Juma Mwakyusa">
+      </div>
+      <div>
+        <label>University Registration Number</label>
+        <input type="text" id="s1Reg" placeholder="e.g., BSCT/2025/1313">
+      </div>
+    </div>
 
-    <label>University Registration Number</label>
-    <input type="text" id="s1Reg" placeholder="e.g., BScT/2025/1313">
+    <label>Group Secret Word <span id="s1SecretHint" style="font-weight:normal; color:#555;">(First member sets it; teammates must enter the same word)</span></label>
+    <input type="text" id="s1Secret" placeholder="Enter your private Group Secret Word (min 4 characters)">
 
     <label>Your Individual Contribution to Solving the Scenario</label>
-    <textarea id="s1Contribution" rows="5" placeholder="Write your specificanalysis, proposed technology solution, and implementation steps..."></textarea>
+    <textarea id="s1Contribution" rows="5" placeholder="Write your specific ICT analysis, proposed technology solution, and implementation steps..."></textarea>
 
     <label>Draw Your Digital Signature (Use finger or mouse)</label>
     <canvas id="indSigCanvas" class="sig-pad"></canvas>
@@ -86,20 +116,43 @@
 
   <!-- STAGE 2: TEAM REVIEW & FINAL APPROVAL -->
   <div id="stage2" class="panel">
-    <label>Select Your Program Team to Review All Contributions</label>
-    <select id="s2Program" onchange="loadTeamForReview()">
-      <option value="BTHM">BSc in Tourism and Hospitality Management (BTHM)</option>
-      <option value="BTDMM">Bachelor of Tourism in Destination Management and Marketing (BTDMM)</option>
-      <option value="BHMO">Bachelor of Hotel Management and Operations (BHMO)</option>
-    </select>
+    <div class="grid-2">
+      <div>
+        <label>Select Your Tourism Program</label>
+        <select id="s2Program">
+          <option value="BTHM">BSc Tourism &amp; Hospitality Mgmt</option>
+          <option value="BTDMM">Bachelor of Tourism Destination Mgmt &amp; Mktg</option>
+          <option value="BHMO">Bachelor of Hotel Mgmt &amp; Operations</option>
+        </select>
+      </div>
+      <div>
+        <label>Select Your Group Number</label>
+        <select id="s2GroupNo">
+          <option value="1">Group 1</option>
+          <option value="2">Group 2</option>
+          <option value="3">Group 3</option>
+          <option value="4">Group 4</option>
+          <option value="5">Group 5</option>
+          <option value="6">Group 6</option>
+          <option value="7">Group 7</option>
+          <option value="8">Group 8</option>
+          <option value="9">Group 9</option>
+          <option value="10">Group 10</option>
+        </select>
+      </div>
+    </div>
 
-    <div id="s2MembersList" style="margin-top: 14px;">Loading team contributions...</div>
+    <label>Enter Your Group Secret Word to Unlock &amp; Review Team Work</label>
+    <input type="password" id="s2Secret" placeholder="Enter private Group Secret Word">
+    <button type="button" class="btn" onclick="loadTeamForReview()">🔓 Unlock Team Contributions</button>
+
+    <div id="s2MembersList" style="margin-top: 16px;"></div>
 
     <div id="s2ApprovalForm" class="hidden" style="margin-top: 20px; border-top: 2px solid #1a3c6e; padding-top: 16px;">
       <label>Final Compiled Group Executive Summary (Edit &amp; Harmonize All Members' Work)</label>
       <textarea id="s2CompiledSummary" rows="6" placeholder="Combine and refine all members' approved points into your final group submission..."></textarea>
 
-      <label>Step A: Take Live Group Photo of Participating Members</label>
+      <label>Step A: Mandatory Live Group Photo of Participating Members (Required to Submit)</label>
       <button type="button" class="btn btn-sm" style="background:#1a3c6e;" onclick="openGroupCamera()">📷 Open Camera</button>
       <button type="button" id="snapGroupBtn" class="btn btn-sm btn-green hidden" onclick="takeGroupPhoto()">📸 Capture Group Photo</button>
       <video id="groupVideo" class="hidden" autoplay playsinline muted></video>
@@ -111,13 +164,13 @@
       <button type="button" class="btn btn-sm" onclick="clearPad('finalSigCanvas')">Clear Final Signature</button>
 
       <br>
-      <button id="s2SubmitBtn" class="btn btn-green" onclick="submitStage2()">Approve &amp; Lock Final Group Submission</button>
+      <button id="s2SubmitBtn" class="btn btn-green" disabled onclick="submitStage2()">Approve &amp; Lock Final Group Submission (Capture Photo First)</button>
     </div>
     <div id="s2Msg" class="alert hidden"></div>
   </div>
 </div>
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOghmwqRUidfbp7vEluqFsfFifOExos22sv_zhVFH-8SG15FcJwukrQCNp7EbSGxG6sQ/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJ8KZ_gYpLD8P6-oJdqMvkO782HA4NLYld8ueKME8N0KCS8ti6DPNKhiKWJgvI65GA6A/exec";
 
   const padState = {
     indSigCanvas: { drawing: false, hasInk: false },
@@ -203,25 +256,29 @@
 
     if (stageId === "stage1") {
       initSignaturePad("indSigCanvas");
-      loadProgramScenario();
+      loadGroupStatus();
     } else {
       initSignaturePad("finalSigCanvas");
-      loadTeamForReview();
     }
   }
 
-  async function loadProgramScenario() {
-    const code = document.getElementById("s1Program").value;
+  async function loadGroupStatus() {
+    const programCode = document.getElementById("s1Program").value;
+    const groupNo = document.getElementById("s1GroupNo").value;
     document.getElementById("s1ScenarioText").innerText = "Loading scenario...";
     try {
-      const res = await callApi({ action: "getProgramInfo", programCode: code });
+      const res = await callApi({ action: "getGroupStatus", programCode, groupNo });
       if (res.status === "OK") {
         document.getElementById("s1ScenarioText").innerText = res.scenario;
         const lockText = res.isFinalized ? " — LOCKED (Final Submitted)" : "";
-        document.getElementById("s1CountBadge").innerText = `Members Joined: ${res.currentCount} / ${res.maxCount}${lockText}`;
+        document.getElementById("s1CountBadge").innerText =
+          `${programCode} Group ${groupNo} Members: ${res.currentCount} / ${res.maxCount}${lockText}`;
+        document.getElementById("s1SecretHint").innerText = res.hasSecretWord
+          ? "(Secret Word already set for this group — enter the exact word from your leader)"
+          : "(No Secret Word set yet — you will create the Secret Word for this group)";
       }
     } catch (e) {
-      document.getElementById("s1ScenarioText").innerText = "Error loading scenario: " + e.message;
+      document.getElementById("s1ScenarioText").innerText = "Error loading status: " + e.message;
     }
   }
 
@@ -231,13 +288,15 @@
     msg.classList.add("hidden");
 
     const programCode = document.getElementById("s1Program").value;
+    const groupNo = document.getElementById("s1GroupNo").value;
     const fullName = document.getElementById("s1Name").value;
     const regNumber = document.getElementById("s1Reg").value;
+    const secretWord = document.getElementById("s1Secret").value;
     const contribution = document.getElementById("s1Contribution").value;
 
-    if (!fullName.trim() || !regNumber.trim() || contribution.trim().length < 30) {
+    if (!fullName.trim() || !regNumber.trim() || secretWord.trim().length < 4 || contribution.trim().length < 30) {
       msg.className = "alert alert-err";
-      msg.innerText = "Please fill in your name, registration number, and a detailed contribution (at least 30 characters).";
+      msg.innerText = "Please enter your Name, Reg No, Group Secret Word (min 4 chars), and a contribution of at least 30 characters.";
       msg.classList.remove("hidden");
       return;
     }
@@ -250,12 +309,12 @@
 
     const signatureData = document.getElementById("indSigCanvas").toDataURL("image/png");
     btn.disabled = true;
-    btn.innerText = "Submitting contribution...";
+    btn.innerText = "Submitting signed contribution...";
 
     try {
       const res = await callApi({
         action: "submitIndividual",
-        payload: { programCode, fullName, regNumber, contribution, signatureData }
+        payload: { programCode, groupNo, fullName, regNumber, secretWord, contribution, signatureData }
       });
       btn.disabled = false;
       btn.innerText = "Sign & Submit Individual Contribution";
@@ -269,7 +328,7 @@
         document.getElementById("s1Reg").value = "";
         document.getElementById("s1Contribution").value = "";
         clearPad("indSigCanvas");
-        loadProgramScenario();
+        loadGroupStatus();
       }
     } catch (e) {
       btn.disabled = false;
@@ -279,26 +338,24 @@
       msg.classList.remove("hidden");
     }
   }
+
   async function loadTeamForReview() {
-    const code = document.getElementById("s2Program").value;
+    const programCode = document.getElementById("s2Program").value;
+    const groupNo = document.getElementById("s2GroupNo").value;
+    const secretWord = document.getElementById("s2Secret").value;
     const listDiv = document.getElementById("s2MembersList");
     const formDiv = document.getElementById("s2ApprovalForm");
-    listDiv.innerHTML = "Loading team members' contributions...";
+    listDiv.innerHTML = "Verifying Secret Word & loading team contributions...";
     formDiv.classList.add("hidden");
 
     try {
-      const res = await callApi({ action: "getTeamReview", programCode: code });
+      const res = await callApi({ action: "getTeamReview", programCode, groupNo, secretWord });
       if (res.status !== "OK") {
         listDiv.innerHTML = `<div class="alert alert-err">${res.message}</div>`;
         return;
       }
 
-      if (res.members.length === 0) {
-        listDiv.innerHTML = `<div class="alert alert-err">No individual members have submitted contributions for ${res.programName} yet.</div>`;
-        return;
-      }
-
-      let html = `<h3>Participating Members (${res.members.length} / 11)</h3>`;
+      let html = `<h3>${programCode} — Group ${groupNo} Members (${res.members.length} / 11)</h3>`;
       let combinedDraft = [];
 
       res.members.forEach((m, idx) => {
@@ -313,9 +370,14 @@
       listDiv.innerHTML = html;
 
       if (res.isFinalized) {
-        listDiv.innerHTML += `<div class="alert alert-ok">✅ This team's final assignment has already been approved and locked.</div>`;
+        listDiv.innerHTML += `<div class="alert alert-ok">✅ ${programCode} Group ${groupNo}'s final assignment has already been approved and locked.</div>`;
       } else {
         document.getElementById("s2CompiledSummary").value = combinedDraft.join("\n\n");
+        capturedGroupPhoto = null;
+        document.getElementById("groupPhotoPreview").classList.add("hidden");
+        const s2Btn = document.getElementById("s2SubmitBtn");
+        s2Btn.disabled = true;
+        s2Btn.innerText = "Approve & Lock Final Group Submission (Capture Photo First)";
         formDiv.classList.remove("hidden");
         setTimeout(() => initSignaturePad("finalSigCanvas"), 100);
       }
@@ -349,6 +411,11 @@
     if (groupStream) groupStream.getTracks().forEach(t => t.stop());
     video.classList.add("hidden");
     document.getElementById("snapGroupBtn").classList.add("hidden");
+
+    // Unlock final submit button now that group picture is captured
+    const s2Btn = document.getElementById("s2SubmitBtn");
+    s2Btn.disabled = false;
+    s2Btn.innerText = "Approve & Lock Final Group Submission";
   }
 
   async function submitStage2() {
@@ -357,6 +424,8 @@
     msg.classList.add("hidden");
 
     const programCode = document.getElementById("s2Program").value;
+    const groupNo = document.getElementById("s2GroupNo").value;
+    const secretWord = document.getElementById("s2Secret").value;
     const compiledSummary = document.getElementById("s2CompiledSummary").value;
 
     if (compiledSummary.trim().length < 50) {
@@ -367,7 +436,7 @@
     }
     if (!capturedGroupPhoto) {
       msg.className = "alert alert-err";
-      msg.innerText = "Please open the camera and capture a live Group Photo of the reviewing members.";
+      msg.innerText = "Mandatory: Capture a live Group Photo of the reviewing members before submitting.";
       msg.classList.remove("hidden");
       return;
     }
@@ -385,7 +454,7 @@
     try {
       const res = await callApi({
         action: "submitFinalGroup",
-        payload: { programCode, compiledSummary, groupPhoto: capturedGroupPhoto, finalSignature }
+        payload: { programCode, groupNo, secretWord, compiledSummary, groupPhoto: capturedGroupPhoto, finalSignature }
       });
       btn.disabled = false;
       btn.innerText = "Approve & Lock Final Group Submission";
@@ -408,7 +477,7 @@
 
   window.onload = function() {
     initSignaturePad("indSigCanvas");
-    loadProgramScenario();
+    loadGroupStatus();
   };
 </script>
 </body>
